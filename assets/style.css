@@ -1,0 +1,118 @@
+/* Acacus MNVR Simulator - navy / industrial decision-support theme.
+   One accent (steel blue), disciplined cards, status-driven colour. */
+
+:root {
+  --navy: #1F3A5F;
+  --navy-dark: #15294A;
+  --blue: #2E6CA6;
+  --steel: #3C8DBC;
+  --bg: #F5F7FA;
+  --card: #FFFFFF;
+  --ink: #1A2332;
+  --muted: #8A94A6;
+  --line: #E6E9EF;
+  --pass: #2E8B57;
+  --warn: #E0A526;
+  --fail: #C0392B;
+  --missing: #9AA3B2;
+}
+
+/* App background + base type */
+.stApp { background: var(--bg); }
+html, body, [class*="css"] { color: var(--ink); }
+
+/* Tighten the default block padding so pages don't feel crowded */
+.block-container { padding-top: 2.2rem; padding-bottom: 3rem; max-width: 1280px; }
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+}
+section[data-testid="stSidebar"] * { color: #E8EEF5 !important; }
+section[data-testid="stSidebar"] .stRadio label { color: #DCE6F2 !important; }
+
+/* Headings */
+h1, h2, h3 { color: var(--navy); font-weight: 800; letter-spacing: -0.01em; }
+h1 { font-size: 1.7rem; }
+h2 { font-size: 1.25rem; border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+h3 { font-size: 1.05rem; }
+
+/* Page header band */
+.page-eyebrow {
+  text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem;
+  font-weight: 700; color: var(--steel); margin-bottom: 2px;
+}
+.page-title { font-size: 1.55rem; font-weight: 800; color: var(--navy); margin: 0 0 2px 0; }
+.page-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+
+/* Metric cards */
+.metric-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 16px; box-shadow: 0 1px 2px rgba(20,41,74,0.04);
+}
+.metric-card .label {
+  font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted); font-weight: 700; margin-bottom: 4px;
+}
+.metric-card .value { font-size: 1.5rem; font-weight: 800; color: var(--navy); line-height: 1.1; }
+.metric-card .delta { font-size: 0.8rem; font-weight: 600; margin-top: 2px; }
+.metric-card .sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+/* Status pills */
+.pill {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  font-size: 0.74rem; font-weight: 700; letter-spacing: 0.02em;
+}
+.pill-pass    { background: rgba(46,139,87,0.12);  color: var(--pass); }
+.pill-warn    { background: rgba(224,165,38,0.15); color: #9a7212; }
+.pill-fail    { background: rgba(192,57,43,0.12);  color: var(--fail); }
+.pill-missing { background: rgba(154,163,178,0.16);color: #5c6675; }
+
+/* Decision banner */
+.decision-banner {
+  border-radius: 14px; padding: 18px 22px; color: #fff; margin-bottom: 6px;
+}
+.decision-go      { background: linear-gradient(135deg, #2E8B57 0%, #1f6e43 100%); }
+.decision-partial { background: linear-gradient(135deg, #E0A526 0%, #b9851a 100%); }
+.decision-hold    { background: linear-gradient(135deg, #C0392B 0%, #962d22 100%); }
+.decision-banner .headline { font-size: 1.4rem; font-weight: 800; }
+.decision-banner .why { font-size: 0.92rem; opacity: 0.95; margin-top: 4px; }
+
+/* Phase status chips row */
+.phase-chip {
+  border-radius: 10px; padding: 10px 14px; border: 1px solid var(--line);
+  background: var(--card);
+}
+.phase-chip .ph { font-weight: 800; color: var(--navy); font-size: 0.95rem; }
+.phase-chip .st { font-size: 0.82rem; font-weight: 700; }
+
+/* Soft note / caption box */
+.note-box {
+  background: #EEF3F8; border-left: 4px solid var(--steel);
+  border-radius: 8px; padding: 10px 14px; font-size: 0.86rem; color: #33485f;
+  margin: 8px 0;
+}
+.warn-box {
+  background: #FCF3E2; border-left: 4px solid var(--warn);
+  border-radius: 8px; padding: 10px 14px; font-size: 0.86rem; color: #6b4e10;
+  margin: 8px 0;
+}
+.fail-box {
+  background: #FBEAE8; border-left: 4px solid var(--fail);
+  border-radius: 8px; padding: 10px 14px; font-size: 0.86rem; color: #7a241b;
+  margin: 8px 0;
+}
+
+/* Tables a little tighter */
+[data-testid="stDataFrame"] { border: 1px solid var(--line); border-radius: 10px; }
+
+/* Buttons */
+.stButton button, .stDownloadButton button {
+  background: var(--navy); color: #fff; border: none; border-radius: 8px;
+  font-weight: 700;
+}
+.stButton button:hover, .stDownloadButton button:hover { background: var(--blue); }
+
+/* Hide Streamlit chrome we don't need */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
